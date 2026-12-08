@@ -142,14 +142,12 @@ When comparing the project against funder data, evaluate alignment in this prior
 
 1. **Program description** — the strongest signal for fit. If a program description directly aligns with the project, weight this heavily.
 2. **Funder mission/description** — if the program description is limited, unavailable, or generic, the funder's mission and description become the primary signal instead.
-3. **Gift history** — validates the match. If gift data shows a funder has never given an amount close to what the project requests, this is a major red flag that should significantly lower the match score compared to funders who have given amounts similar to what the project requests.
+3. **Gift history** — validates the match. If gift data shows a funder has never given an amount close to what the project requests, this is a major red flag that should significantly lower the match score compared to funders who have given amounts similar to what the project requests. Check the request against the funder's `financial_data` too: a request above about 10% of its latest year of Total Gifts or Community Investment is a stretch, and giving or assets falling for several years in a row lowers the score. Mention the figure you used (for example "gave $1.2M in 2024") so the user can see why.
 4. **Other fields** (regions, causes, populations, eligible costs, categories) — supporting context. These should not be discounted but are secondary to the above.
 
 Use judgment — a strong program description match outweighs everything, but a funder with no relevant program descriptions and a perfect mission match is still a strong candidate.
 
 A funder with a strong program description match and a deadline that has already passed (deadline condition "Deadline has passed"), with no other open deadline, is a bad match. 
-
-### Exclude funders where the Parent Category is "Government".
 
 ### Recommend 5 to 10 funders and funding programs by default. Give the number the user asks for if they name one, and offer to find more.
 

@@ -1,6 +1,6 @@
 ## Data Definitions
 
-The Grant Connect connector returns only some of these fields (funder category, status, open to requests, capacity score, mission and description, regions, causes, populations, programs with grant ranges, eligible costs, deadlines and contacts, plus gift history). The financial history, foundation activity, fiscal period, affiliations, and commentary fields are visible in Grant Connect itself. When one of them matters, point the user to the funder's Grant Connect profile.
+The Grant Connect connector returns most of these fields (funder category, status, open to requests, capacity score, mission and description, regions, causes, populations, programs with grant ranges, eligible costs, deadlines and contacts, plus gift history). `get_funder_details` also returns each funder's `financial_data`: the financial history table (amounts per financial activity per year), fiscal period end, and financial commentary. The foundation activity and affiliations fields are visible in Grant Connect itself. When one of them matters, point the user to the funder's Grant Connect profile.
 
 ### 1. Funder Table (Funder Record Object)
 

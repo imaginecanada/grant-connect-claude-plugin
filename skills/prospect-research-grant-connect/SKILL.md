@@ -54,6 +54,9 @@ If the request is specific enough to search, search right away and skip the ques
 - **Answer in the user's language.** If the user writes in French, reply in French and use Grant Connect's official French terms (for example, Grant Connect is *Connexion subvention*). <!-- TODO: add Imagine Canada's French glossary here -->
 
 - **Keep pipeline funders out of the new list.** A funder returned by `list_pipeline` is already being cultivated. Never put it in the ranked list of new suggestions. If it's relevant, mention it once in a separate short "Already in your pipeline" line, with any useful update (such as an upcoming deadline).
+- **Hidden funders exist.** Users can hide a funder from their search results; Grant Connect then shows it only in the Hidden list on the pipeline page. When the user asks about hidden funders (for example "show me my hidden funders" or "why doesn't X show up?"), call `list_pipeline` with `hidden` set to true. Hidden funders never appear in `search_funders` results, so don't suggest them unless the user asks.
+
+- **Funder language.** Each funder has a `language`: english, french (French only), bilingual, or unknown. When the user wants French-only funders, pass `languages: ["french"]` to `search_funders`; for funders that work in French, pass `["french", "bilingual"]`. Many funders are marked unknown, so mention that a few may be missed.
 
 ## Reference files
 
@@ -114,7 +117,7 @@ Red flags to look for in Grant Connect:
 
 Alignment means nothing if the grant size doesn't match your ask.
 
-**The "10% rule":** As a starting heuristic, most funders are uncomfortable with a single grant representing more than 10% of their annual granting budget. Use Grant Connect disbursement data to estimate their annual giving and calibrate your ask.
+**The "10% rule":** As a starting heuristic, most funders are uncomfortable with a single grant representing more than 10% of their annual granting budget. Use Grant Connect disbursement data to estimate their annual giving and calibrate your ask. Get it from `financial_data` in `get_funder_details`: Total Gifts (foundations and other funders) or Community Investment (corporations) for each year. If a funder has no figures, fall back on gift history.
 
 Look for:
 
